@@ -197,14 +197,10 @@ export default function HeroSection() {
                     <br className="hidden sm:inline" />
                     <span className="inline-block mt-1 sm:mt-2">with </span>{" "}
                     {/* Responsive Smart AI Capsule */}
-                    <span className="inline-flex items-center border-[1.5px] sm:border-[2.5px] border-blue-500/80 rounded-full px-3 sm:px-6 py-0.5 sm:py-1 mx-1 sm:mx-2 bg-white/30 backdrop-blur-xs shadow-[0_4px_20px_rgba(37,99,235,0.04)]">
-                        <span className="text-[#1A56DB]">Q</span>
-                        <span className="text-red-500">C</span>
-                        <span className="text-yellow-500">U</span>
-                        <span className="text-emerald-500">-</span>
-                        <span className="text-[#1A56DB]">M</span>
-                        <span className="text-red-500 ml-1.5 sm:ml-3">C</span>
-                        <span className="text-emerald-500">S</span>
+                    <span className="inline-flex items-center border-[1.5px] sm:border-[2.5px] border-blue-500/80 rounded-full px-4 sm:px-6 py-0.5 sm:py-1 mx-1 sm:mx-2 bg-white/30 backdrop-blur-xs shadow-[0_4px_20px_rgba(37,99,235,0.04)] select-none">
+                        <span className="font-extrabold tracking-wide bg-[linear-gradient(to_right,#F25022,#7FBA00,#00A4EF,#FFB900)] bg-clip-text text-transparent">
+                            QCU-MCS
+                        </span>
                     </span>{" "}
                     <span className="text-slate-900">Community</span>
                 </motion.h1>
@@ -237,17 +233,20 @@ export default function HeroSection() {
                 </span>
 
                 {/* Marquee Wrapper Container with Smooth Edge-Fading Mask */}
-                <div className="w-full max-w-5xl overflow-hidden relative opacity-75 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-500 py-3 [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
+                {/* FIX: Removed 'grayscale hover:grayscale-0' to keep default colors */}
+                <div className="w-full max-w-5xl overflow-hidden relative opacity-75 hover:opacity-100 transition-all duration-500 py-3 [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
 
                     {/* Infinite Scrolling Track */}
                     <motion.div
                         animate={{ x: ["0%", "-50%"] }}
                         transition={{ ease: "linear", duration: 20, repeat: Infinity }}
-                        className="flex gap-12 md:gap-20 whitespace-nowrap w-max px-4"
+                        // FIX: Removed 'gap' and 'px-4' from parent to ensure 50% calculation is mathematically perfect
+                        className="flex w-max"
                     >
                         {/* Render 2 sets of logos back-to-back for flawless seamless looping */}
                         {[...Array(2)].map((_, setIndex) => (
-                            <div key={setIndex} className="flex items-center gap-12 md:gap-20 shrink-0">
+                            // FIX: Added 'pr-12 md:pr-20' to match the gap. This acts as the spacing between the 1st and 2nd set.
+                            <div key={setIndex} className="flex items-center gap-12 md:gap-20 pr-12 md:pr-20 shrink-0">
 
                                 {/* 1. GitHub */}
                                 <div className="flex items-center gap-2 text-gray-800 font-semibold text-base sm:text-lg">
